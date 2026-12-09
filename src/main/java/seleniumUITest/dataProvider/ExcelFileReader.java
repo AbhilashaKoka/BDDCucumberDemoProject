@@ -12,7 +12,7 @@ public class ExcelFileReader {
     public static List<String[]> readExcel(String filePath) {
         List<String[]> data = new ArrayList<>();
         try {
-            FileInputStream fis = new FileInputStream((new File(filePath)));
+            FileInputStream fis = new FileInputStream((filePath));
             Workbook workbook = new XSSFWorkbook(fis);
             Sheet sheet = workbook.getSheetAt(0);
             for (Row row : sheet){
@@ -48,7 +48,7 @@ public class ExcelFileReader {
     }
 
 
-    public static void main(String[] args) {
+    static void main() {
        List<String[]> data = ExcelFileReader.readExcel("src/main/java/selenium/demo/testData/testdata.xlsx");
         for (String[] rowData : data)
         {
