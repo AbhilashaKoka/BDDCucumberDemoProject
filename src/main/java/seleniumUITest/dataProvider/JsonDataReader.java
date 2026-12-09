@@ -1,10 +1,11 @@
 package seleniumUITest.dataProvider;
+
 import com.google.gson.Gson;
 import seleniumUITest.manager.FileReaderManager;
 import seleniumUITest.testDataClass.PracticeFormsDetails;
 import seleniumUITest.testDataClass.TextBoxDetails;
+
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Arrays;
@@ -39,52 +40,28 @@ private final List<PracticeFormsDetails> practiceFormsDetails;
 
     private List<TextBoxDetails> getTextBoxDetails() {
         Gson gson = new Gson();
-        BufferedReader bufferedReader = null;
         try {
-            bufferedReader = new BufferedReader(new FileReader(TextBoxFilePath));
-            TextBoxDetails[] Details = gson.fromJson(bufferedReader, TextBoxDetails[].class);
-            return Arrays.asList(Details);
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException("Json File Not Found at Path:" + TextBoxFilePath);
-        } finally {
-            try {
-                if (bufferedReader != null)
-                    bufferedReader.close();
-            } catch (IOException ignore) {
+            assert TextBoxFilePath != null;
+            try (BufferedReader bufferedReader = new BufferedReader(new FileReader(TextBoxFilePath))) {
+                TextBoxDetails[] Details = gson.fromJson(bufferedReader, TextBoxDetails[].class);
+                return Arrays.asList(Details);
             }
+        } catch (IOException ignore) {
         }
+        return List.of();
     }
-//    public void ReadJson(){
-//    String json = "[{\n" +
-//            "\"username\":\"geeta\",\n" +
-//            "\"email\":\"geeta@gmail.com\",\n" +
-//            "\"currentaddress\":\"sdsfgsggg\" ,\n" +
-//            "\"permanentaddress\": \"afdfsff\"\n" +
-//            "}]";
-//    Gson gson = new Gson();
-//    List<TextBoxDetails> users = gson.fromJson(json, new TypeToken<List<TextBoxDetails>>(){}.getType());
-//    // Iterate and use parameters
-//        for (TextBoxDetails user : users) {
-//        System.out.println("ID: " + user.getUsername() + ", Name: " + user.getEmail());
-//    }
-//}
 
     private List<PracticeFormsDetails> getPracticeFormsDetails(){
         Gson gson = new Gson();
-        BufferedReader bufferedReader = null;
         try {
-            bufferedReader = new BufferedReader(new FileReader(PracticalFormsDetailsFilePath));
-            PracticeFormsDetails[] Details = gson.fromJson(bufferedReader, PracticeFormsDetails[].class);
-            return Arrays.asList(Details);
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException("Json File Not Found at Path:" + PracticalFormsDetailsFilePath);
-        } finally {
-            try {
-                if (bufferedReader != null)
-                    bufferedReader.close();
-            } catch (IOException ignore) {
+            assert PracticalFormsDetailsFilePath != null;
+            try (BufferedReader bufferedReader = new BufferedReader(new FileReader(PracticalFormsDetailsFilePath))) {
+                PracticeFormsDetails[] Details = gson.fromJson(bufferedReader, PracticeFormsDetails[].class);
+                return Arrays.asList(Details);
             }
+        } catch (IOException ignore) {
         }
+        return List.of();
     }
 
 
