@@ -7,7 +7,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 public class DriverManager {
 
     // ThreadLocal to hold WebDriver per thread
-    private static ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();
+    private static final ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();
 
 
     // Initialize driver for current thread
