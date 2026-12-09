@@ -13,7 +13,7 @@ public class DBReader
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    public static void main(String[] args) {
+    static void main() {
 
         try(Connection connection=getConnection()){
             if(connection !=null){
